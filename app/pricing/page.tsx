@@ -11,8 +11,8 @@ const pricingPlans = [
     name: "Starter",
     description: "Perfect for small businesses just getting started with digital marketing.",
     price: {
-      monthly: 25000,
-      yearly: 22500
+      monthly: 22000,
+      yearly: 19800
     },
     features: [
       { name: "Website audit and basic optimization", included: true },
@@ -33,8 +33,8 @@ const pricingPlans = [
     name: "Professional",
     description: "Our most popular plan for growing businesses seeking comprehensive digital marketing.",
     price: {
-      monthly: 65000,
-      yearly: 58500
+      monthly: 58000,
+      yearly: 52200
     },
     features: [
       { name: "Website audit and advanced optimization", included: true },
@@ -55,8 +55,8 @@ const pricingPlans = [
     name: "Enterprise",
     description: "Custom solutions for larger businesses with advanced marketing needs.",
     price: {
-      monthly: 130000,
-      yearly: 117000
+      monthly: 118000,
+      yearly: 106200
     },
     features: [
       { name: "Full website audit and optimization", included: true },

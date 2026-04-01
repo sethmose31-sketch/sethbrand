@@ -4,6 +4,11 @@ import { getDb } from "@/lib/mongo"
 
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000
 
+interface GroupedCount {
+  _id: string | null
+  count: number
+}
+
 const authorize = (req: NextRequest) => {
   const secret = process.env.CRON_SECRET
   if (!secret) return true
@@ -27,7 +32,7 @@ export async function handleWeeklyReport(req: NextRequest) {
       pageViews.countDocuments({ createdAt: { $gte: since } }),
       leads.countDocuments({ createdAt: { $gte: since } }),
       pageViews
-        .aggregate([
+        .aggregate<GroupedCount>([
           { $match: { createdAt: { $gte: since } } },
           { $group: { _id: "$path", count: { $sum: 1 } } },
           { $sort: { count: -1 } },
@@ -35,7 +40,7 @@ export async function handleWeeklyReport(req: NextRequest) {
         ])
         .toArray(),
       pageViews
-        .aggregate([
+        .aggregate<GroupedCount>([
           { $match: { createdAt: { $gte: since } } },
           { $group: { _id: "$referrer", count: { $sum: 1 } } },
           { $sort: { count: -1 } },
@@ -45,7 +50,7 @@ export async function handleWeeklyReport(req: NextRequest) {
       leads.find({ createdAt: { $gte: since } }).sort({ createdAt: -1 }).limit(10).toArray(),
     ])
 
-    const formatList = (items: { _id: string | null; count: number }[]) =>
+    const formatList = (items: GroupedCount[]) =>
       items
         .filter((item) => !!item._id)
         .map((item) => `<li><strong>${item._id}</strong> — ${item.count}</li>`)

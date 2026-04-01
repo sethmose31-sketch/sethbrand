@@ -155,11 +155,11 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                     </div>
                     <div className="flex justify-between pb-2 border-b">
                       <div className="font-medium">Average Order Value</div>
-                      <div>${results?.inputs?.averageOrderValue || "N/A"}</div>
+                      <div>KSh {results?.inputs?.averageOrderValue || "N/A"}</div>
                     </div>
                     <div className="flex justify-between pb-2 border-b">
                       <div className="font-medium">Monthly Marketing Budget</div>
-                      <div>${results?.inputs?.marketingBudget?.toLocaleString() || "N/A"}</div>
+                      <div>KSh {results?.inputs?.marketingBudget?.toLocaleString() || "N/A"}</div>
                     </div>
                   </div>
                 </div>
@@ -176,11 +176,11 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-4 bg-muted/50 rounded-lg text-center">
                       <div className="text-sm text-muted-foreground">Monthly Revenue</div>
-                      <div className="text-2xl font-bold text-foreground">${results?.monthlyRevenue || "N/A"}</div>
+                      <div className="text-2xl font-bold text-foreground">KSh {results?.monthlyRevenue || "N/A"}</div>
                     </div>
                     <div className="p-4 bg-muted/50 rounded-lg text-center">
                       <div className="text-sm text-muted-foreground">Annual Revenue</div>
-                      <div className="text-2xl font-bold text-foreground">${results?.annualRevenue || "N/A"}</div>
+                      <div className="text-2xl font-bold text-foreground">KSh {results?.annualRevenue || "N/A"}</div>
                     </div>
                     <div className="p-4 bg-primary/10 rounded-lg text-center col-span-2">
                       <div className="text-sm text-muted-foreground">Estimated ROI</div>
@@ -204,7 +204,7 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                       </div>
                       <div className="flex items-center justify-between pb-2 border-b">
                         <div className="font-medium">Your Monthly Marketing Budget</div>
-                        <div>${results?.inputs?.marketingBudget || "N/A"}</div>
+                        <div>KSh {results?.inputs?.marketingBudget || "N/A"}</div>
                       </div>
                       <div className="flex items-center justify-between pb-2 border-b">
                         <div className="font-medium">Industry Avg. ROI</div>
@@ -231,7 +231,7 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                             </div>
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Revenue Increase:</span>
-                              <span className="font-medium">${results?.seo?.revenueIncrease || "N/A"}</span>
+                              <span className="font-medium">KSh {results?.seo?.revenueIncrease || "N/A"}</span>
                             </div>
                           </div>
                         </div>
@@ -246,7 +246,7 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                             </div>
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Avg. CPC:</span>
-                              <span className="font-medium">${results?.ppc?.cpc || "N/A"}</span>
+                              <span className="font-medium">KSh {results?.ppc?.cpc || "N/A"}</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Conversions:</span>
@@ -254,7 +254,7 @@ export default function SharedCalculatorResults({ params }: { params: { id: stri
                             </div>
                             <div className="flex justify-between">
                               <span className="text-muted-foreground">Revenue:</span>
-                              <span className="font-medium">${results?.ppc?.revenue || "N/A"}</span>
+                              <span className="font-medium">KSh {results?.ppc?.revenue || "N/A"}</span>
                             </div>
                           </div>
                         </div>

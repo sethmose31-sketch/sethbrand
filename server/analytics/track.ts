@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from "next/server"
 import { getDb } from "@/lib/mongo"
 
+interface TrackPayload {
+  path?: string
+  referrer?: string
+}
+
 export async function handleTrack(req: NextRequest) {
   try {
-    let payload: any = null
+    let payload: TrackPayload | null = null
     try {
-      payload = await req.json()
+      const parsed = await req.json()
+      payload = typeof parsed === "object" && parsed !== null ? (parsed as TrackPayload) : null
     } catch (err) {
       console.error("Failed to parse tracking payload", err)
     }
@@ -19,7 +25,7 @@ export async function handleTrack(req: NextRequest) {
     const referrer = typeof payload?.referrer === "string" ? payload.referrer.slice(0, 512) : undefined
     const userAgent = req.headers.get("user-agent") || "unknown"
     const ipHeader = req.headers.get("x-forwarded-for") || ""
-    const ip = ipHeader.split(",")[0]?.trim() || req.ip || "unknown"
+    const ip = ipHeader.split(",")[0]?.trim() || "unknown"
 
     const db = await getDb()
     await db.collection("pageViews").insertOne({ path, referrer, userAgent, ip, createdAt: new Date() })

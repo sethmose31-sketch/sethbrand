@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Menu, X } from "lucide-react"
 import { ThemeToggle } from "./theme-toggle"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname, useRouter } from "next/navigation"
 
 export function Navigation() {
@@ -102,10 +103,17 @@ export function Navigation() {
           <div className="flex items-center justify-between min-h-16">
             <Link
               href="/"
-              className="font-mono text-xl font-bold text-primary hover:scale-110 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+              className="hover:scale-105 transition-transform duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-md"
               aria-label="Go to home page"
             >
-              SM
+              <Image
+                src="/logo.avif"
+                alt="Seth Makori logo"
+                width={42}
+                height={42}
+                className="h-10 w-10 object-contain"
+                priority
+              />
             </Link>
 
             {/* Desktop Navigation */}

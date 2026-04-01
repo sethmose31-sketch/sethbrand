@@ -14,9 +14,7 @@ export interface ContactFormData {
   name: string;
   email: string;
   phone?: string;
-  company?: string;
-  budget?: string;
-  service?: string;
+  subject?: string;
   message: string;
 }
 
@@ -86,9 +84,7 @@ export const processContactForm = async (data: ContactFormData): Promise<{ succe
         <p><strong>Name:</strong> ${data.name}</p>
         <p><strong>Email:</strong> ${data.email}</p>
         ${data.phone ? `<p><strong>Phone:</strong> ${data.phone}</p>` : ''}
-        ${data.company ? `<p><strong>Company:</strong> ${data.company}</p>` : ''}
-        ${data.budget ? `<p><strong>Budget:</strong> ${data.budget}</p>` : ''}
-        ${data.service ? `<p><strong>Service Interested In:</strong> ${data.service}</p>` : ''}
+        ${data.subject ? `<p><strong>Subject:</strong> ${data.subject}</p>` : ''}
         <p><strong>Message:</strong></p>
         <div style="background-color: #f5f5f5; padding: 15px; border-radius: 5px;">
           ${data.message.replace(/\n/g, '<br>')}

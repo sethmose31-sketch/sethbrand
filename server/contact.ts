@@ -5,34 +5,15 @@ import { getDb } from "@/lib/mongo"
 export async function handleContact(req: NextRequest) {
   try {
     const body = await req.json()
-    const {
-      name,
-      email,
-      company,
-      phone,
-      budget,
-      serviceType,
-      timeline,
-      message,
-      referralSource,
-      contactPreference,
-      newsletter,
-      subject,
-      website,
-      submissionTime,
-    } = body
+    const { name, email, phone, subject, message, website } = body
 
     // Basic anti-spam: honeypot and human-time check
     if (website && website.trim().length > 0) {
       return NextResponse.json({ success: false, error: "Spam detected" }, { status: 400 })
     }
-    if (typeof submissionTime === "number" && submissionTime < 2000) {
-      return NextResponse.json({ success: false, error: "Submission too fast" }, { status: 400 })
-    }
-
     // Validation for required fields
-    if (!name || !email) {
-      return NextResponse.json({ success: false, error: "Name and email are required fields" }, { status: 400 })
+    if (!name || !email || !phone || !message) {
+      return NextResponse.json({ success: false, error: "Name, email, phone number, and message are required" }, { status: 400 })
     }
 
     // Validate email format
@@ -42,11 +23,11 @@ export async function handleContact(req: NextRequest) {
     }
 
     // Ensure there's a message
-    if (!message || message.trim().length === 0) {
+    if (typeof message !== "string" || message.trim().length === 0) {
       return NextResponse.json({ success: false, error: "Please include a message" }, { status: 400 })
     }
-    if (!subject || subject.trim().length < 3) {
-      return NextResponse.json({ success: false, error: "Please provide a subject" }, { status: 400 })
+    if (subject && typeof subject === "string" && subject.trim().length > 0 && subject.trim().length < 3) {
+      return NextResponse.json({ success: false, error: "Subject must be at least 3 characters when provided" }, { status: 400 })
     }
 
     // Persist to MongoDB
@@ -55,16 +36,9 @@ export async function handleContact(req: NextRequest) {
       await db.collection("leads").insertOne({
         name,
         email,
-        company,
         phone,
-        budget,
-        serviceType,
-        timeline,
-        message,
-        referralSource,
-        contactPreference,
-        newsletter: !!newsletter,
-        subject,
+        subject: typeof subject === "string" ? subject.trim() : "",
+        message: message.trim(),
         userAgent: req.headers.get("user-agent") || "unknown",
         createdAt: new Date(),
       })
@@ -72,81 +46,12 @@ export async function handleContact(req: NextRequest) {
       console.error("Lead persistence failed:", err)
     }
 
-    const emailSubject = subject || `New ${serviceType} Project Request from ${name}`
-
-    const emailText = `
-      New Project Request
-      ===================
-      
-      Contact Information:
-      - Name: ${name}
-      - Email: ${email}
-      - Company: ${company || "N/A"}
-      - Phone: ${phone || "N/A"}
-      - Preferred Contact Method: ${contactPreference}
-      - Subject: ${subject}
-      
-      Project Details:
-      - Service Type: ${serviceType}
-      - Budget: ${budget}
-      - Timeline: ${timeline}
-      - Message: ${message}
-      
-      Additional Information:
-      - Referral Source: ${referralSource || "Not specified"}
-      - Newsletter Signup: ${newsletter ? "Yes" : "No"}
-      
-      Submitted on: ${new Date().toLocaleString()}
-    `
-
-    const emailHtml = `
-      <h2>New Project Request</h2>
-      
-      <h3>Contact Information:</h3>
-      <ul>
-        <li><strong>Name:</strong> ${name}</li>
-        <li><strong>Email:</strong> ${email}</li>
-        <li><strong>Company:</strong> ${company || "N/A"}</li>
-        <li><strong>Phone:</strong> ${phone || "N/A"}</li>
-        <li><strong>Preferred Contact:</strong> ${contactPreference}</li>
-        <li><strong>Subject:</strong> ${subject}</li>
-      </ul>
-      
-      <h3>Project Details:</h3>
-      <ul>
-        <li><strong>Service Type:</strong> ${serviceType}</li>
-        <li><strong>Budget:</strong> ${budget}</li>
-        <li><strong>Timeline:</strong> ${timeline}</li>
-      </ul>
-      
-      <h3>Message:</h3>
-      <p>${message.replace(/\n/g, "<br>")}</p>
-      
-      <h3>Additional Information:</h3>
-      <ul>
-        <li><strong>Referral Source:</strong> ${referralSource || "Not specified"}</li>
-        <li><strong>Newsletter Signup:</strong> ${newsletter ? "Yes" : "No"}</li>
-      </ul>
-      
-      <p><em>Submitted on: ${new Date().toLocaleString()}</em></p>
-    `
-
     const result = await processContactForm({
       name,
       email,
       phone,
-      company,
-      budget,
-      service: serviceType,
-      message: `
-Service Type: ${serviceType}
-Budget: ${budget}
-Timeline: ${timeline}
-Message: ${message}
-Referral Source: ${referralSource || "Not specified"}
-Preferred Contact Method: ${contactPreference}
-Newsletter Signup: ${newsletter ? "Yes" : "No"}
-      `,
+      subject: typeof subject === "string" ? subject.trim() : "",
+      message: message.trim(),
     })
 
     if (result.success) {

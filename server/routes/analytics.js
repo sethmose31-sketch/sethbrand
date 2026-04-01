@@ -137,7 +137,9 @@ router.post('/report', async (req, res) => {
   }
 })
 
-// GET endpoints for convenience
-router.get('/report', (req, res) => router.handle(req, res))
+// GET endpoint intentionally disabled to avoid accidental recursive dispatch.
+router.get('/report', (_req, res) => {
+  return res.status(405).json({ success: false, error: 'Method not allowed. Use POST /api/analytics/report' })
+})
 
 export default router

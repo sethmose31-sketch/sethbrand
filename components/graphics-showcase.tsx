@@ -49,36 +49,120 @@ const graphicsItems = [
     title: "Design Sample 39",
     image: "/pro_samples/39.webp",
   },
-  // Posters from public/graphics
   {
     type: "Poster",
-    title: "Poster 16",
-    image: "/graphics/16.png",
+    title: "Chemiluminescence",
+    image: "/moreposterssquareall/Chemiluminescence.webp",
   },
   {
     type: "Poster",
-    title: "Poster 17",
-    image: "/graphics/17.png",
+    title: "Choir Training",
+    image: "/moreposterssquareall/Choirtraining.webp",
   },
   {
     type: "Poster",
-    title: "Poster 18",
-    image: "/graphics/18.png",
+    title: "Church Service",
+    image: "/moreposterssquareall/ChurchService.webp",
   },
   {
     type: "Poster",
-    title: "Poster 19",
-    image: "/graphics/19.png",
+    title: "Marketing",
+    image: "/moreposterssquareall/Marketing.webp",
   },
   {
     type: "Poster",
-    title: "Poster 20",
-    image: "/graphics/20.png",
+    title: "Sermon",
+    image: "/moreposterssquareall/Sermon.webp",
   },
   {
     type: "Poster",
-    title: "Poster 21",
-    image: "/graphics/21.png",
+    title: "Speaker Poster",
+    image: "/moreposterssquareall/Speakerposter.webp",
+  },
+  {
+    type: "Poster",
+    title: "Baby Warmer & Incubator Offer",
+    image: "/moreposterssquareall/baby warmer baby incubator offer.webp",
+  },
+  {
+    type: "Poster",
+    title: "Blood Sugar Machine Marketing",
+    image: "/moreposterssquareall/blood sugarmachinemarketing.webp",
+  },
+  {
+    type: "Poster",
+    title: "Choir Training Poster",
+    image: "/moreposterssquareall/choirtrainingposter.webp",
+  },
+  {
+    type: "Poster",
+    title: "Easter Poster",
+    image: "/moreposterssquareall/easterposter.webp",
+  },
+  {
+    type: "Poster",
+    title: "Electrolyte Analyzer",
+    image: "/moreposterssquareall/electrolyte analyzer.webp",
+  },
+  {
+    type: "Poster",
+    title: "Fetal Dopler",
+    image: "/moreposterssquareall/fetal dopler.webp",
+  },
+  {
+    type: "Poster",
+    title: "Hospital Furniture",
+    image: "/moreposterssquareall/hospital furniture.webp",
+  },
+  {
+    type: "Poster",
+    title: "Infusion Pump",
+    image: "/moreposterssquareall/infusion pump.webp",
+  },
+  {
+    type: "Poster",
+    title: "Kidney Day",
+    image: "/moreposterssquareall/kidney day.webp",
+  },
+  {
+    type: "Poster",
+    title: "Lab Equipment",
+    image: "/moreposterssquareall/labequipment.webp",
+  },
+  {
+    type: "Poster",
+    title: "Locations",
+    image: "/moreposterssquareall/locations.webp",
+  },
+  {
+    type: "Poster",
+    title: "Emergency Response Package",
+    image: "/moreposterssquareall/marketingemergencyresponsepackage.webp",
+  },
+  {
+    type: "Poster",
+    title: "Steam Sterilizer Marketing",
+    image: "/moreposterssquareall/marketingsteamsterilizer.webp",
+  },
+  {
+    type: "Poster",
+    title: "New Month Poster",
+    image: "/moreposterssquareall/newmonthposter.webp",
+  },
+  {
+    type: "Poster",
+    title: "Ultrasound Machine",
+    image: "/moreposterssquareall/ultrasound machine.webp",
+  },
+  {
+    type: "Poster",
+    title: "Ultrasound Marketing",
+    image: "/moreposterssquareall/ultrasound_marketing.webp",
+  },
+  {
+    type: "Poster",
+    title: "Vespers Poster",
+    image: "/moreposterssquareall/vespersposter.webp",
   },
 ]
 

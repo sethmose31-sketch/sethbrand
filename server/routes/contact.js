@@ -6,34 +6,15 @@ const router = express.Router()
 
 router.post('/', async (req, res) => {
   try {
-    const {
-      name,
-      email,
-      company,
-      phone,
-      budget,
-      serviceType,
-      timeline,
-      message,
-      referralSource,
-      contactPreference,
-      newsletter,
-      subject,
-      website,
-      submissionTime,
-    } = req.body
+    const { name, email, phone, subject, message, website } = req.body
 
     // Basic anti-spam: honeypot and human-time check
     if (website && website.trim().length > 0) {
       return res.status(400).json({ success: false, error: 'Spam detected' })
     }
-    if (typeof submissionTime === 'number' && submissionTime < 2000) {
-      return res.status(400).json({ success: false, error: 'Submission too fast' })
-    }
-
     // Validation for required fields
-    if (!name || !email) {
-      return res.status(400).json({ success: false, error: 'Name and email are required fields' })
+    if (!name || !email || !phone || !message) {
+      return res.status(400).json({ success: false, error: 'Name, email, phone number, and message are required' })
     }
 
     // Validate email format
@@ -43,11 +24,11 @@ router.post('/', async (req, res) => {
     }
 
     // Ensure there's a message
-    if (!message || message.trim().length === 0) {
+    if (typeof message !== 'string' || message.trim().length === 0) {
       return res.status(400).json({ success: false, error: 'Please include a message' })
     }
-    if (!subject || subject.trim().length < 3) {
-      return res.status(400).json({ success: false, error: 'Please provide a subject' })
+    if (subject && typeof subject === 'string' && subject.trim().length > 0 && subject.trim().length < 3) {
+      return res.status(400).json({ success: false, error: 'Subject must be at least 3 characters when provided' })
     }
 
     // Persist to MongoDB
@@ -56,16 +37,9 @@ router.post('/', async (req, res) => {
       await db.collection('leads').insertOne({
         name,
         email,
-        company,
         phone,
-        budget,
-        serviceType,
-        timeline,
-        message,
-        referralSource,
-        contactPreference,
-        newsletter: !!newsletter,
-        subject,
+        subject: typeof subject === 'string' ? subject.trim() : '',
+        message: message.trim(),
         userAgent: req.get('user-agent') || 'unknown',
         ip: req.ip || req.get('x-forwarded-for') || 'unknown',
         createdAt: new Date(),
@@ -78,18 +52,8 @@ router.post('/', async (req, res) => {
       name,
       email,
       phone,
-      company,
-      budget,
-      service: serviceType,
-      message: `
-Service Type: ${serviceType}
-Budget: ${budget}
-Timeline: ${timeline}
-Message: ${message}
-Referral Source: ${referralSource || 'Not specified'}
-Preferred Contact Method: ${contactPreference}
-Newsletter Signup: ${newsletter ? 'Yes' : 'No'}
-      `,
+      subject: typeof subject === 'string' ? subject.trim() : '',
+      message: message.trim(),
     })
 
     if (result.success) {

@@ -3,11 +3,11 @@ import { getCalculatorResultsById } from "@/services/calculator.service";
 
 // Dynamic route that handles GET requests for specific calculator results by ID
 export async function GET(
-  req: Request,
-  { params }: { params: { id: string } }
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = params.id;
+    const { id } = await params;
     
     if (!id) {
       return NextResponse.json(

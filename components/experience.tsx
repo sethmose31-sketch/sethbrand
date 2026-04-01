@@ -3,6 +3,7 @@
 import { Card } from "@/components/ui/card";
 import { Briefcase, GraduationCap, Award } from "lucide-react";
 import { motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 export function Experience() {
   const education = [
@@ -49,12 +50,12 @@ export function Experience() {
   ];
 
   // motion variants for smooth animation
-  const fadeIn = {
+  const fadeIn: Variants = {
     hidden: { opacity: 0, y: 20 },
-    visible: (i: number) => ({
+    visible: (custom = 0) => ({
       opacity: 1,
       y: 0,
-      transition: { delay: i * 0.15, duration: 0.5, ease: "easeOut" },
+      transition: { delay: custom * 0.15, duration: 0.5, ease: "easeOut" as const },
     }),
   };
 

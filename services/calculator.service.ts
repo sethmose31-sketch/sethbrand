@@ -1,17 +1,21 @@
 // Store calculator results in memory (would be a database in production)
+type CalculatorPayload = Record<string, unknown>
+
 interface CalculatorResult {
   shareId: string;
   timestamp: number;
-  data: any;
+  data: CalculatorPayload;
 }
 
 // In-memory store for calculator results (this would be a database in production)
 const calculatorResultsStore = new Map<string, CalculatorResult>();
 
 // Save calculator results and return a share ID
-export const saveCalculatorResults = (data: any): { shareId: string; timestamp: number } => {
-  const shareId = `calc-${Math.random().toString(36).substring(2, 10)}`;
+export const saveCalculatorResults = (data: CalculatorPayload): { shareId: string; timestamp: number } => {
+  const shareId = `calc-${crypto.randomUUID().slice(0, 8)}`;
   const timestamp = Date.now();
+
+  cleanupOldResults();
   
   calculatorResultsStore.set(shareId, {
     shareId,

@@ -29,7 +29,6 @@ import {
   BarChart, 
   LineChart, 
   Calculator, 
-  DollarSign, 
   Users, 
   Target, 
   TrendingUp,
@@ -273,11 +272,10 @@ export default function MarketingCalculator() {
                         name="averageOrderValue"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Average Order Value ($)</FormLabel>
+                            <FormLabel>Average Order Value (KSh)</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input type="number" className="pl-8" {...field} />
+                                <Input type="number" {...field} />
                               </div>
                             </FormControl>
                             <FormDescription>
@@ -293,11 +291,10 @@ export default function MarketingCalculator() {
                         name="marketingBudget"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Monthly Marketing Budget ($)</FormLabel>
+                            <FormLabel>Monthly Marketing Budget (KSh)</FormLabel>
                             <FormControl>
                               <div className="relative">
-                                <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input type="number" className="pl-8" {...field} />
+                                <Input type="number" {...field} />
                               </div>
                             </FormControl>
                             <FormDescription>
@@ -330,11 +327,11 @@ export default function MarketingCalculator() {
                         <div className="grid grid-cols-2 gap-4">
                           <div className="p-4 bg-muted/50 rounded-lg text-center">
                             <div className="text-sm text-muted-foreground">Monthly Revenue</div>
-                            <div className="text-2xl font-bold text-foreground">${results.monthlyRevenue}</div>
+                            <div className="text-2xl font-bold text-foreground">KSh {results.monthlyRevenue}</div>
                           </div>
                           <div className="p-4 bg-muted/50 rounded-lg text-center">
                             <div className="text-sm text-muted-foreground">Annual Revenue</div>
-                            <div className="text-2xl font-bold text-foreground">${results.annualRevenue}</div>
+                            <div className="text-2xl font-bold text-foreground">KSh {results.annualRevenue}</div>
                           </div>
                           <div className="p-4 bg-primary/10 rounded-lg text-center col-span-2">
                             <div className="text-sm text-muted-foreground">Estimated ROI</div>
@@ -358,7 +355,7 @@ export default function MarketingCalculator() {
                             </div>
                             <div className="flex items-center justify-between pb-2 border-b">
                               <div className="font-medium">Your Monthly Marketing Budget</div>
-                              <div>${form.getValues().marketingBudget}</div>
+                              <div>KSh {form.getValues().marketingBudget}</div>
                             </div>
                             <div className="flex items-center justify-between pb-2 border-b">
                               <div className="font-medium">Industry Avg. ROI</div>
@@ -386,7 +383,7 @@ export default function MarketingCalculator() {
                                   </div>
                                   <div className="flex justify-between">
                                     <span className="text-muted-foreground">Revenue Increase:</span>
-                                    <span className="font-medium">${results.seo.revenueIncrease}</span>
+                                    <span className="font-medium">KSh {results.seo.revenueIncrease}</span>
                                   </div>
                                 </div>
                               </div>
@@ -402,7 +399,7 @@ export default function MarketingCalculator() {
                                   </div>
                                   <div className="flex justify-between">
                                     <span className="text-muted-foreground">Avg. CPC:</span>
-                                    <span className="font-medium">${results.ppc.cpc}</span>
+                                    <span className="font-medium">KSh {results.ppc.cpc}</span>
                                   </div>
                                   <div className="flex justify-between">
                                     <span className="text-muted-foreground">Conversions:</span>
@@ -410,7 +407,7 @@ export default function MarketingCalculator() {
                                   </div>
                                   <div className="flex justify-between">
                                     <span className="text-muted-foreground">Revenue:</span>
-                                    <span className="font-medium">${results.ppc.revenue}</span>
+                                    <span className="font-medium">KSh {results.ppc.revenue}</span>
                                   </div>
                                 </div>
                               </div>

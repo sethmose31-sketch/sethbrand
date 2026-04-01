@@ -19,7 +19,7 @@ const createTransporter = () => {
     })
   }
 
-  return nodemailer.createTransporter({
+  return nodemailer.createTransport({
     host: smtpHost,
     port: smtpPort,
     secure: smtpSecure,

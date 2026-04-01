@@ -1,8 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   // Enable modern JavaScript output (avoid legacy bundles)
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',

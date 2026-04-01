@@ -6,7 +6,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import { X, ZoomIn } from "lucide-react"
 
-const portfolioItems = [
+const basePortfolioItems = [
   {
     id: 1,
     src: "/pro_samples/heroesforher_campaign.webp",
@@ -71,6 +71,49 @@ const portfolioItems = [
     description: "Modern design approach"
   },
 ]
+
+const squarePosterFiles = [
+  "Chemiluminescence",
+  "Choirtraining",
+  "ChurchService",
+  "Marketing",
+  "Sermon",
+  "Speakerposter",
+  "baby warmer baby incubator offer",
+  "blood sugarmachinemarketing",
+  "choirtrainingposter",
+  "easterposter",
+  "electrolyte analyzer",
+  "fetal dopler",
+  "hospital furniture",
+  "infusion pump",
+  "kidney day",
+  "labequipment",
+  "locations",
+  "marketingemergencyresponsepackage",
+  "marketingsteamsterilizer",
+  "newmonthposter",
+  "ultrasound machine",
+  "ultrasound_marketing",
+  "vespersposter",
+]
+
+const toTitle = (name: string) =>
+  name
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b\w/g, (char) => char.toUpperCase())
+
+const posterItems = squarePosterFiles.map((fileName, index) => ({
+  id: basePortfolioItems.length + index + 1,
+  src: `/moreposterssquareall/${fileName}.webp`,
+  title: toTitle(fileName),
+  category: "Poster",
+  description: "Square poster design work",
+}))
+
+const portfolioItems = [...basePortfolioItems, ...posterItems]
 
 const categories = ["All", ...new Set(portfolioItems.map(item => item.category))]
 
