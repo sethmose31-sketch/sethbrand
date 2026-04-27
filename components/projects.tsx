@@ -17,6 +17,14 @@ export function Projects() {
       link: "https://boomevents.co.ke/",
     },
     {
+      title: "Astermed Medical Supplies",
+      description:
+        "A storehouse and product catalog website for a medical supplies company. Includes a product upload section, featured medical items, and a clean customer-facing shopping experience for healthcare professionals.",
+      image: "/astermed-medical-supplies-logo.webp",
+      tags: ["Medical", "Catalog", "Admin"],
+      link: "https://www.astermedsupplies.co.ke/",
+    },
+    {
       title: "Haven Furnitures",
       description:
         "Modern e-commerce website with admin dashboard for furniture business. Features product management, image uploads, and streamlined customer experience.",
